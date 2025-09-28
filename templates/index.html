@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube Playlist Downloader</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            width: 420px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        input[type="text"], select {
+            width: 90%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        .radio-group {
+            margin: 15px 0;
+            text-align: left;
+            padding-left: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        button {
+            background: linear-gradient(135deg, #3498db, #2c80d3);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #2c80d3, #1f5c9a);
+            transform: scale(1.05);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #resolution-box {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+    </style>
+    <script>
+        function toggleResolution(show) {
+            document.getElementById("resolution-box").style.display = show ? "block" : "none";
+        }
+    </script>
+</head>
+<body>
+    <div class="card">
+        <h2><i class="fa-solid fa-music"></i> YouTube Playlist Downloader</h2>
+        <form method="post">
+            <input type="text" name="playlist_url" placeholder="Paste playlist URL here" required><br>
+
+            <div class="radio-group">
+                <label>
+                    <input type="radio" name="choice" value="audio" required onclick="toggleResolution(false)">
+                    <i class="fa-solid fa-headphones"></i> Audio (MP3)
+                </label>
+                <label>
+                    <input type="radio" name="choice" value="video" onclick="toggleResolution(true)">
+                    <i class="fa-solid fa-video"></i> Video (MP4)
+                </label>
+            </div>
+
+            <div id="resolution-box">
+                <label for="resolution">🎥 Select Resolution:</label>
+                <select name="resolution" id="resolution">
+                    <option value="1080">1080p</option>
+                    <option value="720">720p</option>
+                    <option value="480">480p</option>
+                    <option value="360">360p</option>
+                </select>
+            </div>
+
+            <button type="submit"><i class="fa-solid fa-download"></i> Fetch Playlist & Download</button>
+        </form>
+    </div>
+</body>
+</html>
